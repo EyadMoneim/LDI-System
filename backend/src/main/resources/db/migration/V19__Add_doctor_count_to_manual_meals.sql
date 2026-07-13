@@ -1,0 +1,1 @@
+ALTER TABLE manual_meal_counts ADD COLUMN IF NOT EXISTS doctor_count INTEGER NOT NULL DEFAULT 0;

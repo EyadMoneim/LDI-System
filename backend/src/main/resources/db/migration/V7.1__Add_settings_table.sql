@@ -1,0 +1,21 @@
+CREATE TABLE settings (
+    id BIGSERIAL PRIMARY KEY,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP,
+    deleted BOOLEAN NOT NULL DEFAULT false,
+    system_name VARCHAR(255) NOT NULL,
+    organization VARCHAR(255) NOT NULL,
+    language VARCHAR(255) NOT NULL,
+    timezone VARCHAR(255) NOT NULL,
+    date_format VARCHAR(255) NOT NULL,
+    maintenance_mode BOOLEAN NOT NULL,
+    backup_enabled BOOLEAN NOT NULL,
+    theme VARCHAR(255) NOT NULL,
+    password_policy VARCHAR(255) NOT NULL,
+    strong_passwords BOOLEAN NOT NULL,
+    two_factor_auth BOOLEAN NOT NULL,
+    password_reset_allowed BOOLEAN NOT NULL,
+    login_logs BOOLEAN NOT NULL,
+    account_lock BOOLEAN NOT NULL,
+    session_timeout INT NOT NULL
+);

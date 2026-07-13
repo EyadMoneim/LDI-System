@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: eventms_db
+    environment:
+      POSTGRES_DB: eventms
+      POSTGRES_USER: eventuser
+      POSTGRES_PASSWORD: eventpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventuser -d eventms"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - eventms_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: eventms_backend
+    restart: unless-stopped
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/eventms
+      - SPRING_DATASOURCE_USERNAME=eventuser
+      - SPRING_DATASOURCE_PASSWORD=eventpassword
+      - JWT_SECRET=VerySecretSuperLongKeyThatNeedsToBeAtLeast256BitsLongForHS256Algorithm12345!
+      - JWT_EXPIRATION=86400000
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - eventms_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: eventms_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - eventms_network
+
+volumes:
+  postgres_data:
+
+networks:
+  eventms_network:
+    driver: bridge

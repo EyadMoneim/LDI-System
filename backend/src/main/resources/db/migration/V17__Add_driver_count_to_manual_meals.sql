@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS manual_meal_counts (
+    id SERIAL PRIMARY KEY
+);
+ALTER TABLE manual_meal_counts ADD COLUMN IF NOT EXISTS driver_count INTEGER NOT NULL DEFAULT 0;

@@ -1,0 +1,25 @@
+# Node
+node_modules/
+**/node_modules/
+
+# Build
+dist/
+**/dist/
+.vite/
+**/.vite/
+
+# Maven
+target/
+**/target/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment
+.env
+.env.*
+
+# OS
+Thumbs.db
+.DS_Store

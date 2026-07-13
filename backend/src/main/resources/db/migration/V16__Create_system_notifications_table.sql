@@ -1,0 +1,13 @@
+CREATE TABLE system_notifications (
+    id BIGSERIAL PRIMARY KEY,
+    created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+    updated_at TIMESTAMP WITHOUT TIME ZONE,
+    deleted BOOLEAN NOT NULL DEFAULT FALSE,
+    title VARCHAR(255) NOT NULL,
+    message VARCHAR(1000) NOT NULL,
+    type VARCHAR(255) NOT NULL,
+    event_type VARCHAR(255),
+    is_read BOOLEAN DEFAULT FALSE,
+    timestamp TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+    context VARCHAR(255)
+);
